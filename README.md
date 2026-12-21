@@ -4,11 +4,14 @@ SportBook lets players find venues, compare distances, reserve consecutive hours
 
 ## Run locally with Docker
 
-Use a clean checkout and Docker Compose v2. Copy .env.example to .env in this folder. Choose a private DEMO_PASSWORD with at least 12 characters, an uppercase letter and a digit. Do not publish that file.
+Docker Compose runs the application against the original Atlas database, SportDB. Changes through the app affect real records. Use the existing accounts. No demo records or local MongoDB container are created.
 
-    docker compose up --build
+On a new checkout, copy server/.env.example to server/.env and supply the private Atlas MONGODB_URI with /SportDB immediately before the query string. Keep DEMO_SEED=false. Use a database-specific account and allow your network in Atlas. Keep server/.env out of Git and shared archives. An existing configured server/.env can be reused.
 
-Open http://localhost:3003 and check http://localhost:3003/api/health. Sign in as player@sportbook.test or admin@sportbook.test with your chosen password. The private Docker network creates an independent database, sportbook_demo. The seed runs once per fresh data volume. Existing passwords do not change on restart. Stop with docker compose down. The volume remains in place.
+    docker compose up --build --wait
+    docker compose ps
+
+Open http://127.0.0.1:3004 and check http://127.0.0.1:3004/api/health. To override the host port, set SPORTBOOK_PORT in the optional root .env. Stop with docker compose down. The old demo volume is not used. Do not share the output of docker compose config because it may include credentials. Use docker compose config --quiet to validate.
 
 ## Run without Docker
 
@@ -18,7 +21,7 @@ Use Node 24 or 26 and npm. From the project root:
     npm ci --prefix client
     npm run build --prefix client
 
-For local MongoDB copy server/.env.example to server/.env and choose DEMO_PASSWORD. For an existing Atlas demo set MONGODB_URI to the full URI including /sportbook_demo, set DEMO_SEED=false and do not commit the file. Use a database-specific account. Run from the server folder so dotenv can read server/.env:
+Use the same server/.env described above. Run from the server folder so dotenv can read server/.env:
 
     cd server
     npm start

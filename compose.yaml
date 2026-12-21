@@ -1,23 +1,13 @@
 services:
-  mongo:
-    image: mongo:8.0
-    volumes:
-      - sport_data:/data/db
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
   app:
     build: .
-    depends_on:
-      mongo:
-        condition: service_healthy
+    env_file:
+      - ./server/.env
     ports:
-      - "127.0.0.1:3003:3003"
+      - "127.0.0.1:${SPORTBOOK_PORT:-3004}:3003"
     environment:
-      MONGODB_URI: mongodb://mongo:27017/sportbook_demo
-      DEMO_SEED: "true"
-      DEMO_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD in a local .env first}
-volumes:
-  sport_data:
+      HOST: "0.0.0.0"
+      PORT: "3003"
+      SPORT_TEST_URI: ""
+      DEMO_SEED: "false"
+      DEMO_PASSWORD: ""
