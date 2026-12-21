@@ -14,6 +14,12 @@ export async function start(api,port){
   if(demo)await seedDemo()
   const host=express()
   host.disable('x-powered-by')
+  if(process.env.RENDER==='true'){
+    // Stop recovery requests before the local handlers see them.
+    host.all(['/api/checkEmail','/api/resetPassword'],(_req,res)=>{
+      res.status(403).json({message:'Password recovery is disabled on this site. Please contact the administrator.'})
+    })
+  }
   host.get('/api/health',(_,res)=>res.status(mongoose.connection.readyState===1?200:503).json({ready:mongoose.connection.readyState===1}))
   host.use('/api',api)
   host.use('/api',(_,res)=>res.status(404).json({message:'Unknown API path'}))
