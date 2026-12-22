@@ -1,7 +1,7 @@
 import * as yup from 'yup';
 
 export const FacilityValidation=yup.object().shape({
-    facilityName:yup.string().required("Facility name is required").min(3,"Name must be at least 3 characters"),
+    facilityName:yup.string().required("Facility name is required").min(3,"Name must be at least 4 characters"),
     sportType:yup.string().required("Sport type is required"),
     wilayat:yup.string().required("Wilayat is required"),
     description:yup.string().required("Description is required"),
