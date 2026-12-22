@@ -1,4 +1,3 @@
-
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
@@ -28,7 +27,6 @@ import {
 } from './validation.js';
 
 const app = express();
-
 const PORT = process.env.PORT || 3003;
 
 // ==================== CORS ====================
@@ -37,8 +35,10 @@ const allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:4000',
     'http://localhost:3000',
+    'http://localhost:3004',
     'https://sportbook-uzgb.onrender.com',
-    process.env.CLIENT_ORIGIN
+    'https://sportbook-client.onrender.com',
+    process.env.CLIENT_ORIGIN?.trim()
 ].filter(Boolean);
 
 app.use(cors({
@@ -46,7 +46,6 @@ app.use(cors({
         if (!origin || allowedOrigins.includes(origin)) {
             return callback(null, true);
         }
-
         return callback(new Error('Not allowed by CORS'));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -61,7 +60,6 @@ app.use((req, res, next) => {
     } else if (req.url.startsWith('/api/')) {
         req.url = req.url.slice(4);
     }
-
     next();
 });
 
@@ -103,9 +101,7 @@ installFacilities(app);
 app.get('/users', async (req, res) => {
     try {
         const users = await UserModel.find({}, '-password');
-
         res.send(users);
-
     } catch (error) {
         res.status(500).send({
             message: 'Unable to get users'
@@ -151,7 +147,6 @@ app.post('/login', async (req, res) => {
 
     } catch (error) {
         console.error('Login error:', error);
-
         res.status(500).send({
             message: 'Login failed'
         });
@@ -196,7 +191,6 @@ app.post('/register', validateRegistration, async (req, res) => {
 
     } catch (error) {
         console.error('Registration error:', error);
-
         res.status(500).send({
             message: 'Error in Registration'
         });
@@ -259,7 +253,6 @@ app.get('/getBookings/:fid', async (req, res) => {
 
 const timeToMinutes = (time) => {
     const parts = time.split(':');
-
     return Number(parts[0]) * 60 + Number(parts[1]);
 };
 
@@ -298,9 +291,7 @@ app.post('/saveBooking', serial(async (req, res) => {
         }
 
         let start = timeToMinutes(startTime);
-
         const opening = timeToMinutes(facility.openingTime);
-
         let closing = timeToMinutes(facility.closingTime);
 
         if (closing < opening) {
@@ -400,7 +391,6 @@ app.post('/saveBooking', serial(async (req, res) => {
 
     } catch (error) {
         console.error('Booking error:', error);
-
         res.status(500).send({
             message: 'Unable to save booking'
         });
@@ -523,7 +513,7 @@ app.put('/resetPassword', async (req, res) => {
 
         if (!user) {
             return res.status(404).send({
-                message: 'Email not found'
+                message: 'User not found'
             });
         }
 
@@ -595,7 +585,6 @@ async function startServer() {
 
     } catch (error) {
         console.error('Startup failed:', error.message);
-
         process.exit(1);
     }
 }
