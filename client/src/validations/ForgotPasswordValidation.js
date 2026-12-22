@@ -6,5 +6,5 @@ export const EmailValidation=yup.object().shape({
 
 export const ForgotPasswordValidation=yup.object().shape({
     password:yup.string().min(8,"Password must contain at least 8 characters").required("New password is required"),
-    cpassword:yup.string().oneOf([yup.ref('password')],"Passwords do not match").required("Confirm password is required")
+    cpassword:yup.string().oneOf([yup.ref('password')],"Passwords must match").required("Confirm password is required")
 });
