@@ -110,17 +110,17 @@ const Facilities=()=>{
                                 No facilities found.
                             </div>
                         )}
-                        {nearest(filteredFacilities,origin).map((facility)=>{
-                            return(
-                                <div className='bg-white border rounded p-3 mb-3' key={facility._id}>
-                                    <Row>
-                                        <Col md='4' lg='3'>
-                                            <img src={facility.image} alt={facility.facilityName} className='w-100 rounded' style={{height:'160px',objectFit:'cover'}}/>
-                                        </Col>
-                                        <Col md='8' lg='9'>
-                                            <span className='text-success bg-success-subtle rounded px-2 py-1'>
-                                                {facility.sportType}
-                                            </span>
+                        <Row>
+                            {nearest(filteredFacilities,origin).map((facility)=>{
+                                return(
+                                    <Col md='6' lg='4' className='mb-4' key={facility._id}>
+                                        <div className='bg-white border rounded p-3 h-100 d-flex flex-column'>
+                                            <img src={facility.image} alt={facility.facilityName} className='w-100 rounded mb-3' style={{height:'200px',objectFit:'cover'}}/>
+                                            <div>
+                                                <span className='d-inline-block text-success bg-success-subtle rounded px-2 py-1'>
+                                                    {facility.sportType}
+                                                </span>
+                                            </div>
                                             <h5 className='mt-2 fw-bold'>{facility.facilityName}</h5>
                                             {origin&&<p className="text-success mb-1">{facility.km==null?"Location unavailable":facility.km.toFixed(1)+" km away"}</p>}
                                             <p className='text-muted mb-2'>{facility.wilayat} | {facility.address}</p>
@@ -130,17 +130,17 @@ const Facilities=()=>{
                                             <p className='text-muted mb-2'>
                                                 {facility.openingTime} - {facility.closingTime}
                                             </p>
-                                            <div className='d-flex justify-content-between align-items-center'>
-                                                <h6 className='fw-bold'>{facility.price} OMR / hour</h6>
+                                            <div className='d-flex justify-content-between align-items-center mt-auto'>
+                                                <h6 className='fw-bold mb-0'>{facility.price} OMR / hour</h6>
                                                 <Link to={`/facilitydetails/${facility._id}`} className='btn btn-success'>
                                                     View Details
                                                 </Link>
                                             </div>
-                                        </Col>
-                                    </Row>
-                                </div>
-                            )
-                        })}
+                                        </div>
+                                    </Col>
+                                )
+                            })}
+                        </Row>
                     </Col>
                 </Row>
             </Container>
